@@ -4,7 +4,7 @@ import { loginRequest } from "./authConfig";
 import { PageLayout } from "./components/PageLayout";
 import { ProfileData } from "./components/ProfileData";
 import { FileData } from "./components/FileData";
-import { callMsGraph, fetchFileListInDrive } from "./graph";
+import { callMsGraph, fetchFileListInDrive, copyFile } from "./graph";
 import Button from "react-bootstrap/Button";
 import "./styles/App.css";
 
@@ -37,6 +37,18 @@ const ProfileContent = () => {
         });
     }
 
+    function RequestFileCopy(originalItem) {
+        console.log('Start RequestFileCopy', originalItem)
+        instance.acquireTokenSilent({
+            ...loginRequest,
+            account: accounts[0]
+        }).then((response) => {
+            copyFile(response.accessToken, originalItem).then(response => {
+                console.log(response)
+            });
+        });
+    }
+
     return (
         <>
             <h5 className="card-title">Welcome {accounts[0].name}</h5>
@@ -46,7 +58,7 @@ const ProfileContent = () => {
                 <Button variant="secondary" onClick={RequestProfileData}>Request Profile Information</Button>
             }
             {fileData ?
-                <FileData fileData={fileData} />
+                <FileData fileData={fileData} onCallCopy={RequestFileCopy} onRefresh={RequestFileData}/>
                 :
                 <Button variant="secondary" onClick={RequestFileData}>Request File List on Your Drive</Button>
             }
