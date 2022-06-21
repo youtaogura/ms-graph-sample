@@ -38,14 +38,11 @@ const ProfileContent = () => {
     }
 
     function RequestFileCopy(originalItem) {
-        console.log('Start RequestFileCopy', originalItem)
         instance.acquireTokenSilent({
             ...loginRequest,
             account: accounts[0]
         }).then((response) => {
-            copyFile(response.accessToken, originalItem).then(response => {
-                console.log(response)
-            });
+            copyFile(response.accessToken, originalItem).then(response => {});
         });
     }
 
